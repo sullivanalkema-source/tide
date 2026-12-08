@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tide</title>
+<meta name="theme-color" content="#0f1214">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tide">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" crossorigin href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,500..800&family=Instrument+Sans:wght@400..600&display=swap">
+<link rel="stylesheet" href="styles.css">
+<script>
+  try { document.documentElement.dataset.theme = JSON.parse(localStorage.getItem('tide.v1')).settings.theme || 'dark'; } catch {}
+</script>
+</head>
+<body>
+<main class="app">
+  <header class="top">
+    <h1 id="date" class="date"></h1>
+    <button class="icon-btn" id="open-settings" aria-label="Settings">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.700 1.700 0 0 0-1.87-.34 1.700 1.700 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.700 1.700 0 0 0-1.11-1.55 1.700 1.700 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.700 1.700 0 0 0 .34-1.87 1.700 1.700 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.700 1.700 0 0 0 1.55-1.11 1.700 1.700 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.700 1.700 0 0 0 1.87.34H9a1.700 1.700 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.700 1.700 0 0 0 1 1.55 1.700 1.700 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.700 1.700 0 0 0-.34 1.87V9a1.700 1.700 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.700 1.700 0 0 0-1.51 1z"/></svg>
+    </button>
+  </header>
+
+  <section class="hero" aria-label="Progress today">
+    <svg id="figure" class="figure" viewBox="0 0 200 448" role="img">
+      <defs>
+        <path id="body" d="M89 68L89 74C89 86 82 90 70 93C52 97 43 106 41 124L30 210L24 244C22 256 38 260 41 248L50 214L63 142C65 136 68 137 68 143L66 200C64 220 62 232 63 250L66 330L68 412C68 420 62 423 60 428C58 434 64 436 72 436L86 436C92 436 93 431 92 425L94 340L97 264C98 258 102 258 103 264L106 340L108 425C107 431 108 436 114 436L128 436C136 436 142 434 140 428C138 423 132 420 132 412L134 330L137 250C138 232 136 220 134 200L132 143C132 137 135 136 137 142L150 214L159 248C162 260 178 256 176 244L170 210L159 124C157 106 148 97 130 93C118 90 111 86 111 74L111 68Z"/>
+        <ellipse id="head" cx="100" cy="43" rx="26" ry="31"/>
+        <clipPath id="clip"><use href="#body"/><use href="#head"/></clipPath>
+        <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+        <linearGradient id="depth" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" class="w-top"/><stop offset="1" class="w-deep"/>
+        </linearGradient>
+      </defs>
+      <g class="vessel"><use href="#body"/><use href="#head"/></g>
+      <g clip-path="url(#clip)">
+        <g id="water" class="water">
+          <g class="slosh">
+            <path class="wave back" d="M-200 0q25-7 50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0V520H-200Z"/>
+            <path class="wave front" fill="url(#depth)" d="M-200 0q25 6 50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0V520H-200Z"/>
+          </g>
+        </g>
+        <rect class="shimmer" x="0" y="0" width="200" height="90" fill="url(#shine)"/>
+      </g>
+      <line id="pace" class="pace" x1="8" x2="192" y1="0" y2="0"/>
+    </svg>
+    <div class="readout">
+      <p class="amount"><span id="total">0</span><span class="of" id="goal"></span></p>
+      <p class="sub"><span id="percent"></span><span id="hit" class="hit" role="status"></span></p>
+    </div>
+  </section>
+
+  <section aria-label="Quick add">
+    <div id="presets" class="presets"></div>
+    <p id="hint" class="hint" hidden>Press and hold a button to log half.</p>
+  </section>
+
+  <details class="log">
+    <summary><span>Today's log</span><span id="log-count" class="muted"></span></summary>
+    <ul id="entries"></ul>
+  </details>
+
+  <section class="week" aria-label="Last 7 days">
+    <p class="streak" id="streak"></p>
+    <ol id="days"></ol>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <span id="toast-text"></span><button id="undo">Undo</button>
+</div>
+
+<dialog id="sheet" class="sheet" aria-labelledby="sheet-title"></dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>
